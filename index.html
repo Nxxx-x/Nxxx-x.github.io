@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nxxx-x · omel.site</title>
+<meta name="description" content="Nxxx-x 的个人主页 —— AstrBot 插件开发者，专注 QQ 机器人生态的开源实践。" />
+<meta name="theme-color" content="#06070b" />
+<meta property="og:title" content="Nxxx-x · omel.site" />
+<meta property="og:description" content="AstrBot 插件开发者，专注 QQ 机器人生态的开源实践。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://omel.site" />
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/351179651?v=4" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#06070b;
+    --bg-soft:#0c0e16;
+    --panel:rgba(255,255,255,.035);
+    --line:rgba(255,255,255,.08);
+    --text:#eceef6;
+    --muted:#8f95ab;
+    --accent:#7c5cff;
+    --accent-2:#22d3ee;
+    --pink:#ff5c9a;
+    --radius:20px;
+    --max:1080px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:rgba(124,92,255,.45);color:#fff}
+
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- 背景极光 ---------- */
+  .aurora{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
+    background:radial-gradient(1200px 600px at 50% -10%,rgba(124,92,255,.14),transparent 70%);
+  }
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;
+    animation:float 18s ease-in-out infinite alternate;
+  }
+  .blob.b1{width:520px;height:520px;background:#5b3cff;top:-160px;left:-120px}
+  .blob.b2{width:460px;height:460px;background:#0891b2;top:120px;right:-160px;animation-delay:-6s}
+  .blob.b3{width:420px;height:420px;background:#be185d;bottom:-220px;left:30%;opacity:.3;animation-delay:-12s}
+  @keyframes float{
+    from{transform:translate3d(0,0,0) scale(1)}
+    to{transform:translate3d(40px,-40px,0) scale(1.12)}
+  }
+  .grid-lines{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 30%,transparent 100%);
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 30%,transparent 100%);
+  }
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- 导航 ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .3s,border-color .3s,backdrop-filter .3s;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(6,7,11,.72);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom-color:var(--line);
+  }
+  .nav{
+    max-width:var(--max);margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;letter-spacing:.02em;font-size:17px;
+  }
+  .brand-mark{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;
+    box-shadow:0 0 24px rgba(124,92,255,.5);
+  }
+  .brand small{color:var(--muted);font-weight:400;font-size:12px;letter-spacing:.08em}
+
+  nav.links{display:flex;align-items:center;gap:28px}
+  nav.links a{
+    color:var(--muted);font-size:14px;position:relative;padding:4px 0;transition:color .25s;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  nav.links a:hover,nav.links a.active{color:var(--text)}
+  nav.links a.active::after,nav.links a:hover::after{transform:scaleX(1)}
+
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;
+    border:1px solid var(--line);background:var(--panel);color:var(--text);
+    transition:border-color .25s,background .25s,transform .25s;
+  }
+  .nav-cta:hover{border-color:rgba(124,92,255,.6);background:rgba(124,92,255,.12);transform:translateY(-1px)}
+  .nav-cta svg{width:15px;height:15px;fill:currentColor}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;display:flex;align-items:center;
+    padding:120px 0 80px;position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:56px;align-items:center;width:100%;
+  }
+
+  .tag{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:6px 14px;border-radius:999px;
+    border:1px solid rgba(124,92,255,.32);
+    background:rgba(124,92,255,.1);
+    font-size:13px;color:#c9bfff;letter-spacing:.02em;
+    margin-bottom:26px;
+  }
+  .tag .dot{
+    width:7px;height:7px;border-radius:50%;background:#34d399;
+    box-shadow:0 0 0 4px rgba(52,211,153,.16);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+
+  h1{
+    font-size:clamp(2.6rem,6vw,4.4rem);
+    line-height:1.08;letter-spacing:-.035em;font-weight:800;
+    margin-bottom:18px;
+  }
+  .grad{
+    background:linear-gradient(100deg,#a78bfa 0%,#67e8f9 48%,#f472b6 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .typed-line{
+    font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    font-size:clamp(.95rem,1.7vw,1.1rem);
+    color:var(--accent-2);min-height:1.9em;margin-bottom:18px;
+    letter-spacing:.01em;
+  }
+  .typed-line .cursor{
+    display:inline-block;width:2px;height:1.05em;background:var(--accent-2);
+    vertical-align:-.16em;margin-left:3px;animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  .lead{color:var(--muted);font-size:1.06rem;max-width:54ch;margin-bottom:34px}
+  .lead strong{color:var(--text);font-weight:600}
+
+  .actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:46px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 24px;border-radius:14px;font-size:15px;font-weight:600;
+    transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;
+  }
+  .btn-primary{
+    background:linear-gradient(120deg,var(--accent),#4f46e5 55%,#0891b2);
+    color:#fff;box-shadow:0 12px 34px -10px rgba(124,92,255,.75);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px -10px rgba(124,92,255,.9)}
+  .btn-ghost{
+    border:1px solid var(--line);background:var(--panel);color:var(--text);
+  }
+  .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+  .btn svg{width:17px;height:17px;fill:currentColor;flex:none}
+
+  .stats{display:flex;gap:38px;flex-wrap:wrap}
+  .stat .num{
+    font-size:1.85rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat .num span{color:var(--accent);font-size:1.1rem;margin-left:2px}
+  .stat .label{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+
+  /* 头像 */
+  .avatar-wrap{position:relative;display:grid;place-items:center;padding:18px}
+  .avatar-ring{
+    position:absolute;inset:0;margin:auto;width:min(360px,80vw);aspect-ratio:1;
+    border-radius:50%;
+    background:conic-gradient(from 0deg,var(--accent),var(--accent-2),var(--pink),var(--accent));
+    filter:blur(28px);opacity:.42;animation:spin 14s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar-frame{
+    position:relative;width:min(250px,58vw);aspect-ratio:1;border-radius:50%;
+    padding:4px;
+    background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.06));
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.9);
+    animation:levitate 6s ease-in-out infinite;
+  }
+  @keyframes levitate{50%{transform:translateY(-12px)}}
+  .avatar-frame img{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+    background:#12141c;
+  }
+  .avatar-badge{
+    position:absolute;right:4%;bottom:12%;
+    padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:600;
+    background:rgba(12,14,22,.86);border:1px solid var(--line);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 12px 30px -8px rgba(0,0,0,.7);
+    display:flex;align-items:center;gap:7px;white-space:nowrap;
+  }
+  .avatar-badge i{width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block}
+
+  /* ---------- 通用 section ---------- */
+  section{padding:110px 0;position:relative}
+  .sec-head{margin-bottom:52px;max-width:640px}
+  .sec-kicker{
+    font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    font-size:13px;color:var(--accent-2);letter-spacing:.14em;text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  }
+  .sec-kicker::before{content:"";width:26px;height:1px;background:var(--accent-2);opacity:.7}
+  h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.03em;line-height:1.2;margin-bottom:14px;font-weight:750}
+  .sec-head p{color:var(--muted);font-size:1.02rem}
+
+  /* ---------- 关于 ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;position:relative;overflow:hidden;
+  }
+  .about-text p{color:#b6bccf;font-size:1.02rem;margin-bottom:18px}
+  .about-text p:last-child{margin-bottom:0}
+  .about-text strong{color:var(--text);font-weight:600}
+  .about-side .card{height:100%}
+  .card-title{
+    font-size:12.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;
+    margin-bottom:20px;font-weight:600;
+  }
+  .focus-list{list-style:none;display:grid;gap:16px}
+  .focus-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#c7ccdc}
+  .focus-list .ico{
+    width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;
+    background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.3);
+    font-size:13px;
+  }
+  .focus-list small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+
+  /* ---------- 项目 ---------- */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .project{
+    position:relative;display:flex;flex-direction:column;
+    padding:30px;border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;
+    overflow:hidden;
+  }
+  .project::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(124,92,255,.16),transparent 45%);
+    opacity:0;transition:opacity .35s;
+  }
+  .project:hover{
+    transform:translateY(-6px);
+    border-color:rgba(124,92,255,.42);
+    box-shadow:0 28px 60px -24px rgba(0,0,0,.85),0 0 0 1px rgba(124,92,255,.12);
+  }
+  .project:hover::before{opacity:1}
+
+  .project.featured{grid-column:1 / -1}
+  .project.featured .p-desc{max-width:72ch}
+
+  .p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  .p-idx{
+    font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    font-size:12.5px;color:var(--muted);letter-spacing:.12em;
+  }
+  .p-link{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    transition:background .25s,border-color .25s,transform .25s;flex:none;
+  }
+  .p-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .project:hover .p-link{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.55);transform:rotate(45deg)}
+
+  .p-title{
+    font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    font-size:1.06rem;font-weight:600;letter-spacing:-.01em;margin-bottom:12px;color:#f3f4fa;
+    word-break:break-word;
+  }
+  .p-desc{color:var(--muted);font-size:14.6px;line-height:1.85;margin-bottom:22px}
+  .p-desc b{color:#d6daea;font-weight:600}
+
+  .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .p-tag{
+    font-size:11.5px;padding:3px 10px;border-radius:999px;color:#a9b0c7;
+    border:1px solid var(--line);background:rgba(255,255,255,.025);
+    font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+  }
+  .p-foot{
+    margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+    padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  }
+  .lang{display:inline-flex;align-items:center;gap:8px}
+  .lang i{width:9px;height:9px;border-radius:50%;background:#3572A5;display:inline-block;box-shadow:0 0 10px rgba(53,114,165,.8)}
+  .p-stars{display:inline-flex;align-items:center;gap:5px}
+  .p-stars svg{width:13px;height:13px;fill:currentColor}
+
+  /* ---------- 技术栈 ---------- */
+  .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stack-item{
+    padding:24px 22px;border-radius:16px;border:1px solid var(--line);
+    background:var(--panel);transition:transform .3s,border-color .3s,background .3s;
+  }
+  .stack-item:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.05)}
+  .stack-item .glyph{
+    font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    font-size:12px;color:var(--accent-2);margin-bottom:10px;
+  }
+  .stack-item h3{font-size:15.5px;font-weight:650;margin-bottom:6px}
+  .stack-item p{font-size:13px;color:var(--muted);line-height:1.65}
+
+  /* ---------- 联系 ---------- */
+  .contact-box{
+    border-radius:26px;padding:60px 44px;text-align:center;position:relative;overflow:hidden;
+    border:1px solid rgba(124,92,255,.28);
+    background:
+      radial-gradient(600px 240px at 50% 0%,rgba(124,92,255,.2),transparent 70%),
+      linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  }
+  .contact-box h2{margin-bottom:12px}
+  .contact-box p{color:var(--muted);max-width:46ch;margin:0 auto 34px}
+  .contact-box .actions{justify-content:center;margin-bottom:0}
+
+  footer{padding:38px 0 46px;border-top:1px solid var(--line);margin-top:40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .foot a{color:#b8bfd6;transition:color .2s}
+  .foot a:hover{color:var(--accent-2)}
+
+  /* ---------- 滚动出现 ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .avatar-wrap{order:-1;padding:0}
+    .avatar-ring{width:min(290px,66vw)}
+    .avatar-frame{width:min(190px,44vw)}
+    .hero{padding-top:110px;min-height:auto}
+    .about-grid{grid-template-columns:1fr}
+    .stack-grid{grid-template-columns:repeat(2,1fr)}
+    nav.links{display:none}
+    section{padding:84px 0}
+  }
+  @media (max-width:640px){
+    .projects{grid-template-columns:1fr}
+    .card,.project{padding:24px}
+    .stats{gap:26px}
+    .stat .num{font-size:1.55rem}
+    .contact-box{padding:44px 22px}
+    .avatar-badge{right:0;bottom:4%}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div class="grid-lines" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">O</span>
+      <span>omel<span style="color:var(--muted);font-weight:400">.site</span></span>
+    </a>
+    <nav class="links" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#projects">项目</a>
+      <a href="#stack">方向</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/Nxxx-x" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="tag reveal"><span class="dot"></span>Open Source · QQ Bot Ecosystem</div>
+          <h1 class="reveal" style="transition-delay:.05s">你好，我是<br /><span class="grad">Nxxx-x</span></h1>
+          <div class="typed-line reveal" style="transition-delay:.1s"><span id="typed"></span><span class="cursor"></span></div>
+          <p class="lead reveal" style="transition-delay:.15s">
+            专注于 <strong>AstrBot</strong> 插件开发与 <strong>QQ 官方机器人</strong> 生态，
+            把「点歌、群管理、消息审核」这些高频需求，做成轻量、低耦合、开箱即用的开源工具。
+          </p>
+          <div class="actions reveal" style="transition-delay:.2s">
+            <a class="btn btn-primary" href="#projects">
+              查看项目
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Nxxx-x" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+              GitHub 主页
+            </a>
+          </div>
+          <div class="stats reveal" style="transition-delay:.25s">
+            <div class="stat"><div class="num">4<span>+</span></div><div class="label">开源项目</div></div>
+            <div class="stat"><div class="num">100<span>%</span></div><div class="label">Python 技术栈</div></div>
+            <div class="stat"><div class="num">4<span>种</span></div><div class="label">音乐音源聚合</div></div>
+          </div>
+        </div>
+
+        <div class="avatar-wrap reveal" style="transition-delay:.1s">
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <div class="avatar-frame">
+            <img src="https://avatars.githubusercontent.com/u/351179651?v=4" alt="Nxxx-x 的头像" width="250" height="250" referrerpolicy="no-referrer" />
+          </div>
+          <div class="avatar-badge"><i></i>AstrBot Plugin Dev</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">About</div>
+        <h2>写插件，也写好的体验</h2>
+        <p>比起功能堆叠，更在意插件是否足够干净、稳定，以及别人愿不愿意装上去。</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card about-text reveal">
+          <p>我是 <strong>Nxxx-x</strong>，一名热衷于聊天机器人生态的开发者。日常围绕 <strong>AstrBot</strong> 与 <strong>QQ 官方机器人（qq_official）</strong> 做插件，也顺带维护一些 OneBot 场景的小工具。</p>
+          <p>我的项目大多从一个很具体的问题出发：点歌要同时支持多个音源、群管理需要一条干脆的指令、广告和二维码该被自动撤回、好友申请不该手动点同意。于是把它们写成<strong>高性能、低耦合</strong>的插件，开源出来给同样在折腾机器人的人用。</p>
+          <p>这里是我的个人主页 <strong>omel.site</strong>，托管在 GitHub Pages 上。</p>
+        </div>
+
+        <div class="about-side reveal" style="transition-delay:.08s">
+          <div class="card">
+            <div class="card-title">目前在做</div>
+            <ul class="focus-list">
+              <li>
+                <span class="ico">♪</span>
+                <div>聚合点歌插件<small>四音源免 VIP、AI 点歌、本地语音播放</small></div>
+              </li>
+              <li>
+                <span class="ico">◎</span>
+                <div>群聊治理工具<small>禁言 / 解禁 / 违禁内容自动撤回</small></div>
+              </li>
+              <li>
+                <span class="ico">⌘</span>
+                <div>QQ 机器人适配<small>围绕 qq_official 打磨细节体验</small></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">Projects</div>
+        <h2>开源项目</h2>
+        <p>全部托管在 GitHub，欢迎 Issue、PR 与 Star。</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="project featured reveal">
+          <div class="p-top">
+            <span class="p-idx">01 / FEATURED</span>
+            <a class="p-link" href="https://github.com/Nxxx-x/astrbot_plugin_music" target="_blank" rel="noopener" aria-label="打开 astrbot_plugin_music 仓库">
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <h3 class="p-title">astrbot_plugin_music</h3>
+          <p class="p-desc">AstrBot 插件：<b>高性能低耦合的聚合点歌</b>，仅适配 QQ 官方机器人。支持 AI 点歌、本地语音播放、歌词查询，以及网易云 / 酷我 / QQ 音乐 / 酷狗四音源，<b>无需 VIP</b>。</p>
+          <div class="p-tags">
+            <span class="p-tag">astrbot</span><span class="p-tag">astrbot-plugin</span><span class="p-tag">music</span><span class="p-tag">netease</span><span class="p-tag">qqmusic</span><span class="p-tag">kuwo</span><span class="p-tag">kugou</span><span class="p-tag">qqbot</span>
+          </div>
+          <div class="p-foot">
+            <span class="lang"><i></i>Python</span>
+            <span class="p-stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>0</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="p-top">
+            <span class="p-idx">02</span>
+            <a class="p-link" href="https://github.com/Nxxx-x/astrbot_plugin_msg_recall" target="_blank" rel="noopener" aria-label="打开 astrbot_plugin_msg_recall 仓库">
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <h3 class="p-title">astrbot_plugin_msg_recall</h3>
+          <p class="p-desc">QQ 官方机器人消息撤回：<b>违禁词 / 链接 / 号码 / 二维码 / Emoji</b> 自动撤回，也可一键撤回一切。</p>
+          <div class="p-tags">
+            <span class="p-tag">moderation</span><span class="p-tag">qq-official</span><span class="p-tag">chatbot</span>
+          </div>
+          <div class="p-foot">
+            <span class="lang"><i></i>Python</span>
+            <span class="p-stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>0</span>
+          </div>
+        </article>
+
+        <article class="project reveal" style="transition-delay:.08s">
+          <div class="p-top">
+            <span class="p-idx">03</span>
+            <a class="p-link" href="https://github.com/Nxxx-x/astrbot_plugin_group_mute" target="_blank" rel="noopener" aria-label="打开 astrbot_plugin_group_mute 仓库">
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <h3 class="p-title">astrbot_plugin_group_mute</h3>
+          <p class="p-desc">群主与管理员专属的<b>禁言、解禁</b>指令，适配 QQ 官方机器人（qq_official）。</p>
+          <div class="p-tags">
+            <span class="p-tag">astrbot</span><span class="p-tag">group-management</span>
+          </div>
+          <div class="p-foot">
+            <span class="lang"><i></i>Python</span>
+            <span class="p-stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>1</span>
+          </div>
+        </article>
+
+        <article class="project reveal" style="transition-delay:.16s">
+          <div class="p-top">
+            <span class="p-idx">04</span>
+            <a class="p-link" href="https://github.com/Nxxx-x/astrbot_plugin_auto_accept" target="_blank" rel="noopener" aria-label="打开 astrbot_plugin_auto_accept 仓库">
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <h3 class="p-title">astrbot_plugin_auto_accept</h3>
+          <p class="p-desc">载入即<b>自动同意</b> OneBot 好友请求与群邀请，无需任何配置。</p>
+          <div class="p-tags">
+            <span class="p-tag">onebot</span><span class="p-tag">auto-accept</span>
+          </div>
+          <div class="p-foot">
+            <span class="lang"><i></i>Python</span>
+            <span class="p-stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>0</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 方向 / 技术栈 -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">Focus &amp; Stack</div>
+        <h2>关注的方向</h2>
+        <p>围绕聊天机器人，把工程细节做扎实。</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-item reveal">
+          <div class="glyph">01</div>
+          <h3>Python</h3>
+          <p>异步优先，追求清晰结构与低耦合实现。</p>
+        </div>
+        <div class="stack-item reveal" style="transition-delay:.06s">
+          <div class="glyph">02</div>
+          <h3>AstrBot</h3>
+          <p>插件机制、事件流与指令系统的持续实践。</p>
+        </div>
+        <div class="stack-item reveal" style="transition-delay:.12s">
+          <div class="glyph">03</div>
+          <h3>QQ 官方机器人</h3>
+          <p>qq_official 适配，打磨群聊场景体验。</p>
+        </div>
+        <div class="stack-item reveal" style="transition-delay:.18s">
+          <div class="glyph">04</div>
+          <h3>OneBot</h3>
+          <p>好友请求、群邀请等自动化小工具。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact" style="padding-top:40px">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>一起折腾机器人？</h2>
+        <p>有想法、Bug 反馈，或者只是想交流 AstrBot 插件开发，欢迎来 GitHub 找我。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Nxxx-x" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+            github.com/Nxxx-x
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Nxxx-x?tab=repositories" target="_blank" rel="noopener">浏览全部仓库 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Nxxx-x · omel.site</span>
+    <span>Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 年份 */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* 导航滚动态 */
+  var header = document.getElementById("header");
+  function onScroll() {
+    header.classList.toggle("scrolled", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* 打字机 */
+  var lines = [
+    "AstrBot Plugin Developer",
+    "QQ 官方机器人生态实践者",
+    "把想法写成开源的 Python 插件"
+  ];
+  var typedEl = document.getElementById("typed");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduced) {
+    typedEl.textContent = lines[0];
+  } else {
+    var li = 0, ci = 0, deleting = false;
+    (function tick() {
+      var current = lines[li];
+      if (!deleting) {
+        ci++;
+        typedEl.textContent = current.slice(0, ci);
+        if (ci === current.length) {
+          deleting = true;
+          setTimeout(tick, 1800);
+          return;
+        }
+      } else {
+        ci--;
+        typedEl.textContent = current.slice(0, ci);
+        if (ci === 0) {
+          deleting = false;
+          li = (li + 1) % lines.length;
+        }
+      }
+      setTimeout(tick, deleting ? 32 : 68);
+    })();
+  }
+
+  /* 滚动出现 */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* 项目卡片跟随光斑 */
+  document.querySelectorAll(".project").forEach(function (card) {
+    card.addEventListener("mousemove", function (ev) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+      card.style.setProperty("--my", (ev.clientY - r.top) + "px");
+    });
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("nav.links a"));
+  var sections = navLinks
+    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+    .filter(Boolean);
+
+  function highlight() {
+    var pos = window.scrollY + window.innerHeight * 0.32;
+    var current = null;
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= pos) current = sec.id;
+    });
+    navLinks.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+    });
+  }
+  window.addEventListener("scroll", highlight, { passive: true });
+  highlight();
+})();
+</script>
+</body>
+</html>
