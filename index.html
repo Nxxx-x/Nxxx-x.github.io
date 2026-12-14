@@ -283,6 +283,7 @@
   .project:hover::before{opacity:1}
 
   .project.featured{grid-column:1 / -1}
+  .project.wide{grid-column:1 / -1}
   .project.featured .p-desc{max-width:72ch}
 
   .p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
@@ -437,7 +438,7 @@
             </a>
           </div>
           <div class="stats reveal" style="transition-delay:.25s">
-            <div class="stat"><div class="num">4<span>+</span></div><div class="label">开源项目</div></div>
+            <div class="stat"><div class="num"><span id="repoCount" style="color:inherit;font-size:inherit;margin:0">4</span><span>+</span></div><div class="label">开源项目</div></div>
             <div class="stat"><div class="num">100<span>%</span></div><div class="label">Python 技术栈</div></div>
             <div class="stat"><div class="num">4<span>种</span></div><div class="label">音乐音源聚合</div></div>
           </div>
@@ -502,7 +503,7 @@
         <p>全部托管在 GitHub，欢迎 Issue、PR 与 Star。</p>
       </div>
 
-      <div class="projects">
+      <div class="projects" id="projectList">
 
         <article class="project featured reveal">
           <div class="p-top">
@@ -733,6 +734,75 @@
   }
   window.addEventListener("scroll", highlight, { passive: true });
   highlight();
+
+  /* ---------- GitHub 自动同步（失败则保留静态内容） ---------- */
+  var GH_USER = "Nxxx-x";
+  var PINNED = ["astrbot_plugin_music", "astrbot_plugin_msg_recall", "astrbot_plugin_group_mute", "astrbot_plugin_auto_accept"];
+  var LANG_COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#563d7c", Shell: "#89e051", Go: "#00ADD8", Rust: "#dea584" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function bindGlow(card) {
+    card.addEventListener("mousemove", function (ev) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+      card.style.setProperty("--my", (ev.clientY - r.top) + "px");
+    });
+  }
+
+  function renderProjects(repos) {
+    var list = repos.filter(function (r) { return !r.fork && !/\.github\.io$/i.test(r.name); });
+    function rank(r) { var i = PINNED.indexOf(r.name); return i === -1 ? 999 : i; }
+    list.sort(function (a, b) {
+      var d = rank(a) - rank(b);
+      if (d) return d;
+      return (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at));
+    });
+    if (!list.length) return;
+
+    var html = list.map(function (r, i) {
+      var featured = i === 0;
+      var wide = !featured && i === list.length - 1 && list.length % 2 === 0;
+      var topics = (r.topics || []).slice(0, 7);
+      var lang = r.language || "Code";
+      var color = LANG_COLORS[lang] || "#8f95ab";
+      var tags = topics.length
+        ? topics.map(function (t) { return '<span class="p-tag">' + esc(t) + "</span>"; }).join("")
+        : '<span class="p-tag">' + esc(lang.toLowerCase()) + "</span>";
+      return '' +
+        '<article class="project' + (featured ? " featured" : "") + (wide ? " wide" : "") + '">' +
+          '<div class="p-top">' +
+            '<span class="p-idx">' + String(i + 1).padStart(2, "0") + (featured ? " / FEATURED" : "") + "</span>" +
+            '<a class="p-link" href="' + esc(r.html_url) + '" target="_blank" rel="noopener" aria-label="打开 ' + esc(r.name) + ' 仓库">' +
+              '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>' +
+            "</a>" +
+          "</div>" +
+          '<h3 class="p-title">' + esc(r.name) + "</h3>" +
+          '<p class="p-desc">' + (r.description ? esc(r.description) : "暂无项目描述。") + "</p>" +
+          '<div class="p-tags">' + tags + "</div>" +
+          '<div class="p-foot">' +
+            '<span class="lang"><i style="background:' + color + ';box-shadow:0 0 10px ' + color + '88"></i>' + esc(lang) + "</span>" +
+            '<span class="p-stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>' + (r.stargazers_count || 0) + "</span>" +
+          "</div>" +
+        "</article>";
+    }).join("");
+
+    document.getElementById("projectList").innerHTML = html;
+    var countEl = document.getElementById("repoCount");
+    if (countEl) countEl.textContent = list.length;
+    document.querySelectorAll("#projectList .project").forEach(bindGlow);
+  }
+
+  fetch("https://api.github.com/users/" + GH_USER + "/repos?per_page=100&sort=updated", {
+    headers: { "Accept": "application/vnd.github+json" }
+  })
+    .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)); })
+    .then(function (data) { if (Array.isArray(data)) renderProjects(data); })
+    .catch(function () { /* 接口不可用时保留静态内容 */ });
 })();
 </script>
 </body>
