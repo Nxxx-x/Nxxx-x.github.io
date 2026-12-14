@@ -3,685 +3,96 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nxxx-x — omel.site</title>
-<meta name="description" content="Nxxx-x 的个人主页。AstrBot 插件开发者，把复杂的机器人，做得克制，且好用。" />
-<meta name="theme-color" content="#F1EEE7" />
-<meta property="og:title" content="Nxxx-x — omel.site" />
-<meta property="og:description" content="把复杂的机器人，做得克制，且好用。" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://omel.site" />
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/351179651?v=4" />
+<title>Nxxx-x</title>
+<meta name="theme-color" content="#F4F1EA" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
-  :root{
-    --paper:#F1EEE7;
-    --paper-deep:#E8E4DA;
-    --ink:#14130F;
-    --ink-soft:#2B2923;
-    --muted:#6E695C;
-    --line:rgba(20,19,15,.16);
-    --line-soft:rgba(20,19,15,.09);
-    --accent:#9B4A2B;
-    --accent-warm:#C98A63;
-    --sans:"Helvetica Neue","Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    --serif:"Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
-    --mono:"SFMono-Regular",Consolas,monospace;
-    --ease:cubic-bezier(.22,.61,.21,1);
+  @font-face{
+    font-family:"LongCangSub";
+    src:url("data:font/woff2;base64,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") format("woff2");
+    font-display:block;
+  }
+  @font-face{
+    font-family:"CaveatSub";
+    src:url("data:font/woff2;base64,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") format("woff2");
+    font-display:block;
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html,body{height:100%}
+
   body{
-    background:var(--paper);color:var(--ink);
-    font-family:var(--sans);font-weight:300;
-    line-height:1.75;overflow-x:hidden;
+    background:#F4F1EA;
+    color:#20242e;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
     -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(1200px 700px at 50% 38%,rgba(255,255,255,.55),transparent 65%),
+      radial-gradient(900px 600px at 50% 120%,rgba(120,104,76,.10),transparent 70%);
   }
-  ::selection{background:var(--ink);color:var(--paper)}
-  a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
 
-  /* 纸面颗粒 */
+  /* 纸面颗粒与轻微暗角 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.055;
+    mix-blend-mode:multiply;
+  }
   body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:99;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity:.045;mix-blend-mode:multiply;
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:1;
+    box-shadow:inset 0 0 180px rgba(72,60,40,.10);
+  }
+  ::selection{background:#20242e;color:#F4F1EA}
+
+  .page{
+    position:relative;z-index:2;
+    width:100%;
+    height:100%;
+    display:grid;
+    place-items:center;
+    padding:0 6vw;
   }
 
-  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-  .serif{font-family:var(--serif);font-style:italic;font-weight:400}
-  .label{
-    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--muted);
+  .scrawl{
+    display:inline-block;
+    white-space:nowrap;
+    transform:rotate(-2.4deg);
+    font-size:clamp(2.1rem,7.6vw,6.6rem);
+    line-height:1.25;
+    color:rgba(32,36,46,.9);
+    text-rendering:optimizeLegibility;
+    filter:blur(.15px);
+    animation:write 2.1s cubic-bezier(.3,.1,.25,1) .25s both;
+  }
+  .cn{
+    font-family:"LongCangSub","Kaiti SC","STKaiti",cursive;
+    letter-spacing:.02em;
+  }
+  .en{
+    font-family:"CaveatSub","Segoe Print","Bradley Hand",cursive;
+    font-size:1.18em;
+    display:inline-block;
+    margin-left:.12em;
+    transform:translateY(.02em) rotate(-1.2deg);
   }
 
-  /* ---------- 顶栏 ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:60;
-    transition:background .45s var(--ease),border-color .45s,backdrop-filter .45s;
-    border-bottom:1px solid transparent;
-  }
-  header.scrolled{
-    background:rgba(241,238,231,.86);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-bottom-color:var(--line);
-  }
-  .nav{
-    max-width:1180px;margin:0 auto;padding:22px 40px;
-    display:flex;align-items:center;justify-content:space-between;gap:24px;
-  }
-  .brand{display:flex;align-items:baseline;gap:12px}
-  .brand-name{
-    font-family:var(--serif);font-size:23px;letter-spacing:.08em;font-weight:500;
-  }
-  .brand-name sup{font-size:10px;font-family:var(--mono);letter-spacing:.05em;vertical-align:super;margin-left:1px}
-  .brand-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
-  nav.menu{display:flex;align-items:center;gap:36px}
-  nav.menu a{
-    font-size:13px;letter-spacing:.08em;color:var(--ink-soft);position:relative;padding:4px 0;
-    transition:color .3s;
-  }
-  nav.menu a::after{
-    content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
-    background:var(--ink);transform:scaleX(0);transform-origin:right;
-    transition:transform .45s var(--ease);
-  }
-  nav.menu a:hover::after,nav.menu a.active::after{transform:scaleX(1);transform-origin:left}
-  .nav-ext{
-    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.06em;
-    border-bottom:1px solid var(--ink);padding-bottom:2px;transition:opacity .3s;
-  }
-  .nav-ext:hover{opacity:.55}
-
-  /* ---------- Hero ---------- */
-  .hero{padding:168px 0 74px;position:relative}
-  .hero-top{
-    display:flex;justify-content:space-between;align-items:center;gap:20px;
-    padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:64px;
-  }
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:64px;align-items:end}
-  .hero h1{
-    font-size:clamp(2.5rem,5.05vw,4.4rem);
-    line-height:1.16;font-weight:250;letter-spacing:-.01em;
-    margin-bottom:36px;
-  }
-  .hero h1 .line-mask > span{white-space:nowrap}
-  .hero h1 .em{color:var(--accent);position:relative;display:inline-block}
-  .hero h1 .em::after{
-    content:"";position:absolute;left:2%;right:2%;bottom:.06em;height:1px;background:var(--accent);
-    opacity:.5;transform:scaleX(0);transform-origin:left;
-    animation:draw 1.2s .8s var(--ease) forwards;
-  }
-  @keyframes draw{to{transform:scaleX(1)}}
-  .hero h1 .light{color:var(--muted);font-weight:200}
-  .hero-lead{max-width:46ch;color:var(--ink-soft);font-size:1.02rem;line-height:1.95;margin-bottom:46px}
-  .hero-lead b{font-weight:500;color:var(--ink)}
-
-  .hero-meta{display:flex;gap:56px;flex-wrap:wrap}
-  .meta-item .label{display:block;margin-bottom:6px;font-size:10px}
-  .meta-item .val{font-size:14.5px;letter-spacing:.03em}
-
-  .portrait-col{position:relative;padding-bottom:10px}
-  .portrait{
-    position:relative;width:100%;max-width:330px;margin-left:auto;
-    border-radius:200px 200px 0 0;overflow:hidden;
-    background:var(--paper-deep);
-    box-shadow:0 30px 60px -42px rgba(20,19,15,.45);
-  }
-  .portrait img{
-    width:100%;aspect-ratio:4/5;object-fit:cover;
-    filter:grayscale(1) sepia(.18) contrast(1.02) brightness(1.02);
-    transform:scale(1.01);transition:transform 1.2s var(--ease),filter .8s;
-  }
-  .portrait:hover img{transform:scale(1.05);filter:grayscale(.9) sepia(.12) contrast(1.02)}
-  .portrait-cap{
-    display:flex;justify-content:space-between;align-items:center;
-    margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
-    font-size:12px;letter-spacing:.05em;color:var(--muted);
-  }
-  .portrait-cap .name{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink)}
-  .portrait-index{
-    position:absolute;left:-34px;top:34%;
-    writing-mode:vertical-rl;font-family:var(--serif);font-style:italic;
-    font-size:15px;letter-spacing:.28em;color:var(--muted);
-  }
-
-  /* ---------- 跑马灯 ---------- */
-  .ticker{
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    overflow:hidden;padding:16px 0;background:rgba(20,19,15,.018);
-  }
-  .ticker-track{
-    display:flex;width:max-content;gap:0;
-    animation:marquee 46s linear infinite;
-  }
-  .ticker span{
-    font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--muted);white-space:nowrap;padding-right:3.2em;
-  }
-  .ticker em{font-family:var(--serif);font-style:normal;margin-left:3.2em;color:var(--accent)}
-  @keyframes marquee{to{transform:translateX(-50%)}}
-
-  /* ---------- 通用 section ---------- */
-  section{padding:150px 0;position:relative;scroll-margin-top:64px}
-  .sec-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
-  .sec-label{position:sticky;top:110px;align-self:start}
-  .sec-label .num{
-    display:block;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent);
-    margin-bottom:8px;letter-spacing:.05em;
-  }
-  .sec-label .txt{font-size:12px;letter-spacing:.2em;color:var(--muted)}
-
-  /* ---------- 关于 ---------- */
-  .about-statement{
-    font-size:clamp(1.5rem,2.7vw,2.15rem);line-height:1.62;font-weight:250;
-    letter-spacing:.005em;margin-bottom:58px;max-width:24em;
-  }
-  .about-statement em{color:var(--accent);font-style:normal}
-  .about-cols{
-    display:grid;grid-template-columns:1fr 1fr;gap:44px;
-    padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    margin-bottom:64px;
-  }
-  .about-cols p{font-size:14.5px;line-height:2.05;color:var(--ink-soft)}
-  .about-cols p + p{margin-top:14px;color:var(--muted)}
-
-  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
-  .principle .p-no{
-    font-family:var(--serif);font-style:italic;font-size:15px;color:var(--accent);display:block;margin-bottom:14px;
-  }
-  .principle h3{font-size:19px;font-weight:400;letter-spacing:.12em;margin-bottom:10px}
-  .principle p{font-size:13.5px;color:var(--muted);line-height:1.95}
-
-  /* ---------- 作品 ---------- */
-  .work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
-  .work-head h2{
-    font-size:clamp(2rem,4vw,3.2rem);font-weight:250;line-height:1.2;letter-spacing:-.005em;
-  }
-  .work-head .note{font-size:12.5px;color:var(--muted);letter-spacing:.05em;padding-bottom:8px;white-space:nowrap}
-
-  .work-list{border-top:1px solid var(--line)}
-  .work-row{
-    display:grid;grid-template-columns:74px minmax(0,1fr) 130px 40px;
-    gap:24px;align-items:center;
-    padding:34px 8px;border-bottom:1px solid var(--line);
-    transition:background .55s var(--ease),color .45s,padding .55s var(--ease);
-    position:relative;
-  }
-  .work-row:hover,.work-row:focus-visible{
-    background:var(--ink);color:var(--paper);padding-left:28px;padding-right:22px;
-    outline:none;
-  }
-  .w-idx{
-    font-family:var(--serif);font-style:italic;font-size:17px;color:var(--accent);
-    transition:color .4s;
-  }
-  .work-row:hover .w-idx{color:var(--accent-warm)}
-  .w-title{
-    display:block;font-size:clamp(1.15rem,2vw,1.55rem);font-weight:300;letter-spacing:.01em;
-    margin-bottom:8px;word-break:break-word;
-  }
-  .w-desc{
-    display:block;font-size:13.5px;line-height:1.85;color:var(--muted);
-    max-width:62ch;transition:color .4s;
-  }
-  .work-row:hover .w-desc{color:rgba(241,238,231,.62)}
-  .w-meta{
-    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted);line-height:2;transition:color .4s;
-  }
-  .work-row:hover .w-meta{color:rgba(241,238,231,.55)}
-  .w-arrow{
-    justify-self:end;font-family:var(--serif);font-size:24px;line-height:1;color:var(--ink);
-    transition:transform .5s var(--ease),color .4s;
-  }
-  .work-row:hover .w-arrow{transform:translate(4px,-4px);color:var(--paper)}
-
-  /* ---------- 理念（深色带） ---------- */
-  .ethos{
-    background:var(--ink);color:var(--paper);padding:150px 0;position:relative;overflow:hidden;
-  }
-  .ethos::before{
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background:radial-gradient(700px 340px at 78% 12%,rgba(201,138,99,.16),transparent 70%);
-  }
-  .ethos .wrap{position:relative}
-  .ethos-label{color:rgba(241,238,231,.45);margin-bottom:56px;display:flex;align-items:center;gap:14px}
-  .ethos-label::after{content:"";width:56px;height:1px;background:rgba(241,238,231,.25)}
-  .ethos-quote{
-    font-size:clamp(1.6rem,3.2vw,2.7rem);line-height:1.6;font-weight:250;
-    max-width:21em;margin-bottom:48px;
-  }
-  .ethos-quote .serif{color:var(--accent-warm);font-size:1.04em}
-  .ethos-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-  .ethos-en{font-family:var(--serif);font-style:italic;font-size:18px;color:rgba(241,238,231,.55);letter-spacing:.03em}
-  .ethos-sign{font-size:13px;color:rgba(241,238,231,.5);letter-spacing:.08em}
-  .ethos-sign b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:16px;color:var(--paper);margin-bottom:4px}
-
-  /* ---------- 联系 ---------- */
-  .contact{padding:160px 0 80px}
-  .contact .sec-label{margin-bottom:44px;position:static}
-  .contact-title{
-    font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:250;line-height:1.22;letter-spacing:-.01em;
-    margin-bottom:64px;
-  }
-  .contact-title em{font-style:normal;color:var(--accent)}
-  .contact-link{
-    display:inline-flex;align-items:center;gap:20px;font-size:clamp(1.05rem,2vw,1.4rem);
-    letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--ink);
-    transition:gap .45s var(--ease),color .3s,border-color .3s;
-  }
-  .contact-link .circ{
-    width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);
-    display:grid;place-items:center;font-family:var(--serif);font-size:19px;
-    transition:background .4s var(--ease),color .4s,transform .5s var(--ease);
-  }
-  .contact-link:hover{gap:28px;color:var(--accent);border-color:var(--accent)}
-  .contact-link:hover .circ{background:var(--accent);border-color:var(--accent);color:var(--paper);transform:rotate(45deg)}
-  .contact-note{margin-top:26px;font-size:13px;color:var(--muted);letter-spacing:.04em}
-
-  /* ---------- 页脚 ---------- */
-  footer{border-top:1px solid var(--line);padding:30px 0 36px}
-  .foot{
-    display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
-    font-size:12px;letter-spacing:.08em;color:var(--muted);
-  }
-  .foot a{transition:color .3s}
-  .foot a:hover{color:var(--ink)}
-  .foot .dot{margin:0 10px;opacity:.45}
-
-  /* ---------- 入场动效 ---------- */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  .line-mask{overflow:hidden}
-  .line-mask > span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
-  .line-mask.in > span{transform:none}
-
-  /* ---------- 响应式 ---------- */
-  @media (max-width:980px){
-    .wrap,.nav{padding-left:26px;padding-right:26px}
-    .hero{padding-top:132px}
-    .hero-grid{grid-template-columns:1fr;gap:52px}
-    .portrait-col{order:-1;display:flex;flex-direction:column;align-items:flex-start}
-    .portrait{max-width:168px;margin-left:0}
-    .portrait-index{display:none}
-    .portrait-cap{width:168px;font-size:10.5px;white-space:nowrap}
-    .portrait-cap .name{font-size:13px}
-    .sec-grid{grid-template-columns:1fr;gap:34px}
-    .sec-label{position:static}
-    .sec-label .num{display:inline;margin-right:10px}
-    section{padding:100px 0}
-    .ethos{padding:100px 0}
-    nav.menu{gap:22px}
-  }
-  @media (max-width:680px){
-    .brand-sub{display:none}
-    nav.menu a:nth-child(2){display:none}
-    .hero-top{margin-bottom:40px;gap:12px}
-    .hero-top .label{font-size:9.5px;letter-spacing:.16em}
-    .hero-top .label:last-child{display:none}
-    .hero h1{font-size:clamp(1.95rem,9vw,2.6rem);margin-bottom:28px}
-    .hero h1 .line-mask > span{white-space:normal}
-    .hero-lead{font-size:.96rem;margin-bottom:36px}
-    .hero-meta{gap:30px}
-    .about-cols,.principles{grid-template-columns:1fr;gap:26px}
-    .about-cols{padding:30px 0;margin-bottom:46px}
-    .work-head{flex-direction:column;align-items:flex-start;gap:12px}
-    .work-row{
-      grid-template-columns:44px minmax(0,1fr) 30px;
-      grid-template-areas:"idx main arrow" ". meta meta";
-      row-gap:12px;padding:26px 4px;
-    }
-    .w-idx{grid-area:idx}
-    .w-title{font-size:15.5px;letter-spacing:0}
-    .w-main{grid-area:main}
-    .w-meta{grid-area:meta}
-    .w-arrow{grid-area:arrow}
-    .work-row:hover,.work-row:focus-visible{padding-left:16px}
-    .contact{padding:110px 0 60px}
-    .contact-title{margin-bottom:44px}
+  @keyframes write{
+    from{clip-path:inset(-20% 100% -20% -2%);}
+    to{clip-path:inset(-20% -6% -20% -2%);}
   }
 
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-    .line-mask > span{transform:none}
-    html{scroll-behavior:auto}
+    .scrawl{animation:none}
   }
 </style>
 </head>
 <body>
-
-<header id="header">
-  <div class="nav">
-    <a class="brand" href="#top" aria-label="omel.site 首页">
-      <span class="brand-name">OMEL<sup>®</sup></span>
-      <span class="brand-sub">Nxxx-x / Personal Site</span>
-    </a>
-    <nav class="menu" aria-label="主导航">
-      <a href="#about">关于</a>
-      <a href="#work">作品</a>
-      <a href="#ethos">理念</a>
-      <a class="nav-ext" href="#contact">联系 ↗</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-top reveal">
-        <span class="label">AstrBot 插件开发者 · 独立开发者</span>
-        <span class="label">omel.site — 2026</span>
-      </div>
-
-      <div class="hero-grid">
-        <div>
-          <h1>
-            <span class="line-mask reveal"><span>把复杂的机器人，</span></span>
-            <span class="line-mask reveal" style="transition-delay:.1s"><span>做得<span class="em">克制</span>，且<span class="light">好用</span>。</span></span>
-          </h1>
-
-          <p class="hero-lead reveal" style="transition-delay:.2s">
-            我是 <b>Nxxx-x</b>。专注于 AstrBot 与 QQ 官方机器人生态，把点歌、群管、审核这些日常需求，写成干净、可靠、开箱即用的开源插件。
-          </p>
-
-          <div class="hero-meta reveal" style="transition-delay:.3s">
-            <div class="meta-item">
-              <span class="label">坐标</span>
-              <span class="val">中国</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">专注</span>
-              <span class="val">AstrBot · QQ Bot</span>
-            </div>
-            <div class="meta-item">
-              <span class="label">状态</span>
-              <span class="val">持续开源中</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="portrait-col reveal" style="transition-delay:.15s">
-          <span class="portrait-index">Portrait — N°01</span>
-          <figure class="portrait">
-            <img src="https://avatars.githubusercontent.com/u/351179651?v=4" alt="Nxxx-x 的肖像" width="330" height="412" referrerpolicy="no-referrer" />
-          </figure>
-          <div class="portrait-cap">
-            <span class="name">Nxxx-x</span>
-            <span>插件开发者 / 开源维护者</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 跑马灯 -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="tickerTrack">
-      <span>AstrBot Plugins <em>✦</em></span>
-      <span>QQ Official Bot <em>✦</em></span>
-      <span>Python <em>✦</em></span>
-      <span>Open Source <em>✦</em></span>
-      <span>Music · Moderation · Automation <em>✦</em></span>
-      <span>Quietly Well-made <em>✦</em></span>
-    </div>
-  </div>
-
-  <!-- 01 关于 -->
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-grid">
-        <div class="sec-label reveal">
-          <span class="num">01</span>
-          <span class="txt">关于 / ABOUT</span>
-        </div>
-
-        <div>
-          <p class="about-statement reveal">
-            工具应该消失在体验背后。好的插件，装上就忘了它的存在——直到某天你发现，群聊变清爽了，点歌不再卡壳，<em>一切都刚刚好</em>。
-          </p>
-
-          <div class="about-cols reveal">
-            <div>
-              <p>我在做 AstrBot 插件，也维护一些 OneBot 场景下的小工具。不追求功能列表的长度，只在意每一个功能是否真的被用得上。</p>
-              <p>比起“还能加什么”，我更常问的是“能不能再少一点”。</p>
-            </div>
-            <div>
-              <p>代码写给自己，也写给下一位维护者：低耦合、可读、少配置。所有项目在 GitHub 开源，欢迎取用、Star 与改进。</p>
-              <p>如果你也在这个生态里折腾，欢迎来找我聊。</p>
-            </div>
-          </div>
-
-          <div class="principles">
-            <div class="principle reveal">
-              <span class="p-no">01 —</span>
-              <h3>克制</h3>
-              <p>只保留必要的功能与配置，不做喧宾夺主的插件。</p>
-            </div>
-            <div class="principle reveal" style="transition-delay:.08s">
-              <span class="p-no">02 —</span>
-              <h3>可靠</h3>
-              <p>边界清晰，出错可预期，长期运行不添乱。</p>
-            </div>
-            <div class="principle reveal" style="transition-delay:.16s">
-              <span class="p-no">03 —</span>
-              <h3>开放</h3>
-              <p>源码公开，接受批评，也接受别人的改写与再发布。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 作品 -->
-  <section id="work" style="padding-top:20px">
-    <div class="wrap">
-      <div class="work-head">
-        <h2 class="reveal">Selected<br /><span class="serif" style="font-size:.82em">Works</span></h2>
-        <span class="note reveal">全部开源 · 来自 GitHub 实时同步</span>
-      </div>
-
-      <div class="work-list" id="workList">
-        <!-- 静态兜底，脚本会用 GitHub 实时数据覆盖 -->
-        <a class="work-row" href="https://github.com/Nxxx-x/astrbot_plugin_music" target="_blank" rel="noopener">
-          <span class="w-idx">01</span>
-          <span class="w-main">
-            <span class="w-title">astrbot_plugin_music</span>
-            <span class="w-desc">高性能低耦合的聚合点歌，仅适配 QQ 官方机器人。支持 AI 点歌、本地语音播放、歌词查询，以及网易云 / 酷我 / QQ 音乐 / 酷狗四音源，无需 VIP。</span>
-          </span>
-          <span class="w-meta">Python<br />2026</span>
-          <span class="w-arrow">↗</span>
-        </a>
-        <a class="work-row" href="https://github.com/Nxxx-x/astrbot_plugin_msg_recall" target="_blank" rel="noopener">
-          <span class="w-idx">02</span>
-          <span class="w-main">
-            <span class="w-title">astrbot_plugin_msg_recall</span>
-            <span class="w-desc">QQ 官方机器人消息撤回：违禁词 / 链接 / 号码 / 二维码 / Emoji 自动撤回，也可一键撤回一切。</span>
-          </span>
-          <span class="w-meta">Python<br />2026</span>
-          <span class="w-arrow">↗</span>
-        </a>
-        <a class="work-row" href="https://github.com/Nxxx-x/astrbot_plugin_group_mute" target="_blank" rel="noopener">
-          <span class="w-idx">03</span>
-          <span class="w-main">
-            <span class="w-title">astrbot_plugin_group_mute</span>
-            <span class="w-desc">群主与管理员专属的禁言、解禁指令，适配 QQ 官方机器人（qq_official）。</span>
-          </span>
-          <span class="w-meta">Python<br />2026</span>
-          <span class="w-arrow">↗</span>
-        </a>
-        <a class="work-row" href="https://github.com/Nxxx-x/astrbot_plugin_auto_accept" target="_blank" rel="noopener">
-          <span class="w-idx">04</span>
-          <span class="w-main">
-            <span class="w-title">astrbot_plugin_auto_accept</span>
-            <span class="w-desc">载入即自动同意 OneBot 好友请求与群邀请，无需任何配置。</span>
-          </span>
-          <span class="w-meta">Python<br />2026</span>
-          <span class="w-arrow">↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 理念 -->
-  <section class="ethos" id="ethos">
-    <div class="wrap">
-      <div class="label ethos-label reveal">03 — 理念 / Philosophy</div>
-      <blockquote class="ethos-quote reveal">
-        “好的工具像好的家具——<br />
-        你几乎不会注意到它，<br />
-        但<span class="serif">每天都在用</span>。”
-      </blockquote>
-      <div class="ethos-foot reveal">
-        <div class="ethos-en">Good tools are quiet.</div>
-        <div class="ethos-sign">
-          <b>Nxxx-x</b>
-          这也是我做每一个插件的标准。
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 联系 -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="sec-label reveal">
-        <span class="num">04</span>
-        <span class="txt">联系 / CONTACT</span>
-      </div>
-
-      <h2 class="contact-title reveal">
-        有想法，<br />
-        一起做点<em>好用</em>的东西。
-      </h2>
-
-      <div class="reveal" style="transition-delay:.12s">
-        <a class="contact-link" href="https://github.com/Nxxx-x" target="_blank" rel="noopener">
-          <span class="circ">↗</span>
-          github.com/Nxxx-x
-        </a>
-        <p class="contact-note">项目需求、Issue 反馈，或者只是想聊聊机器人，都欢迎。</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span>© <span id="year">2026</span> Nxxx-x · omel.site</span>
-    <span>Designed &amp; built with care<span class="dot">·</span><a href="#top">回到顶部 ↑</a></span>
-  </div>
-</footer>
-
-<script>
-(function () {
-  "use strict";
-
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* 年份 */
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  /* 顶栏滚动态 */
-  var header = document.getElementById("header");
-  function onScroll() {
-    header.classList.toggle("scrolled", window.scrollY > 30);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* 跑马灯：复制一份内容实现无缝循环 */
-  var track = document.getElementById("tickerTrack");
-  if (track && !reduced) {
-    track.innerHTML = track.innerHTML + track.innerHTML;
-  }
-
-  /* 入场动效 */
-  var revealEls = document.querySelectorAll(".reveal, .line-mask");
-  if ("IntersectionObserver" in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.14, rootMargin: "0px 0px -30px 0px" });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  /* 导航高亮 */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll("nav.menu a[href^='#']"));
-  var sections = navLinks
-    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
-    .filter(Boolean);
-
-  function highlight() {
-    var pos = window.scrollY + window.innerHeight * 0.36;
-    var current = null;
-    sections.forEach(function (sec) {
-      if (sec.offsetTop <= pos) current = sec.id;
-    });
-    navLinks.forEach(function (a) {
-      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
-    });
-  }
-  window.addEventListener("scroll", highlight, { passive: true });
-  highlight();
-
-  /* ---------- GitHub 实时同步（失败则保留静态兜底） ---------- */
-  var GH_USER = "Nxxx-x";
-  var PINNED = ["astrbot_plugin_music", "astrbot_plugin_msg_recall", "astrbot_plugin_group_mute", "astrbot_plugin_auto_accept"];
-
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function renderWorks(repos) {
-    var list = repos.filter(function (r) { return !r.fork && !/\.github\.io$/i.test(r.name); });
-    function rank(r) { var i = PINNED.indexOf(r.name); return i === -1 ? 999 : i; }
-    list.sort(function (a, b) {
-      var d = rank(a) - rank(b);
-      if (d) return d;
-      return (new Date(b.created_at) - new Date(a.created_at));
-    });
-    if (!list.length) return;
-
-    var html = list.map(function (r, i) {
-      var year = (r.created_at || "").slice(0, 4) || "—";
-      var lang = r.language || "Code";
-      return '' +
-        '<a class="work-row" href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' +
-          '<span class="w-idx">' + String(i + 1).padStart(2, "0") + "</span>" +
-          '<span class="w-main">' +
-            '<span class="w-title">' + esc(r.name) + "</span>" +
-            '<span class="w-desc">' + (r.description ? esc(r.description) : "暂无项目描述。") + "</span>" +
-          "</span>" +
-          '<span class="w-meta">' + esc(lang) + "<br />" + esc(year) + "</span>" +
-          '<span class="w-arrow">↗</span>' +
-        "</a>";
-    }).join("");
-
-    var wrap = document.getElementById("workList");
-    wrap.innerHTML = html;
-  }
-
-  fetch("https://api.github.com/users/" + GH_USER + "/repos?per_page=100&sort=updated", {
-    headers: { "Accept": "application/vnd.github+json" }
-  })
-    .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)); })
-    .then(function (data) { if (Array.isArray(data)) renderWorks(data); })
-    .catch(function () { /* 保留静态兜底 */ });
-})();
-</script>
+  <main class="page">
+    <p class="scrawl" aria-label="你好，我是 Nxxx-x"><span class="cn">你好，我是</span><span class="en">Nxxx-x</span></p>
+  </main>
 </body>
 </html>
